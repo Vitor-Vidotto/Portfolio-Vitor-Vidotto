@@ -3,13 +3,18 @@
 import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
+import { preloadModelForRoute } from "./models/modelPaths"
 
 export function HeroActions() {
   return (
     <div className="flex flex-col items-center gap-6 mt-8">
       {/* Main buttons */}
       <div className="flex gap-4 flex-wrap justify-center">
-        <Link href="/projects">
+        <Link
+          href="/projects"
+          onMouseEnter={() => preloadModelForRoute("/projects")}
+          onFocus={() => preloadModelForRoute("/projects")}
+        >
           <motion.div
             whileHover={{ scale: 1.05, y: -4 }}
             whileTap={{ scale: 0.95 }}
@@ -26,7 +31,11 @@ export function HeroActions() {
           </motion.div>
         </Link>
 
-        <Link href="/about">
+        <Link
+          href="/about"
+          onMouseEnter={() => preloadModelForRoute("/about")}
+          onFocus={() => preloadModelForRoute("/about")}
+        >
           <motion.div
             whileHover={{ scale: 1.05, y: -4 }}
             whileTap={{ scale: 0.95 }}

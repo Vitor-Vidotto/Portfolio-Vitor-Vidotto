@@ -4,8 +4,10 @@ import { useGLTF } from "@react-three/drei"
 import { useFrame } from "@react-three/fiber"
 import * as THREE from "three"
 
-export function Document(props: any) {
-    const { scene } = useGLTF("/models/document.glb")
+import { MODEL_PATHS } from "./modelPaths"
+
+export function Document(props: Record<string, unknown>) {
+    const { scene } = useGLTF(MODEL_PATHS["/projects"])
     const ref = useRef<THREE.Object3D>(null)
 
     useFrame((state) => {
@@ -27,5 +29,3 @@ export function Document(props: any) {
         />
     )
 }
-
-useGLTF.preload("/models/document.glb")

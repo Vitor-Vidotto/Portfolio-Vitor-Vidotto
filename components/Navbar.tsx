@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion } from "framer-motion"
+import { preloadModelForRoute } from "./models/modelPaths"
 
 const navLinks = [
     { href: "/", label: "Home" },
@@ -23,6 +24,8 @@ export default function Navbar() {
                         <li key={link.href}>
                             <Link
                                 href={link.href}
+                                onMouseEnter={() => preloadModelForRoute(link.href)}
+                                onFocus={() => preloadModelForRoute(link.href)}
                                 className={`relative text-sm font-medium transition-colors hover:text-white ${isActive ? "text-white" : "text-gray-400"
                                     }`}
                             >

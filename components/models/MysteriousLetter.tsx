@@ -4,8 +4,10 @@ import { useGLTF } from "@react-three/drei"
 import { useFrame } from "@react-three/fiber"
 import * as THREE from "three"
 
-export function MysteriousLetter(props: any) {
-    const { scene } = useGLTF("/models/mysterious_letter.glb")
+import { MODEL_PATHS } from "./modelPaths"
+
+export function MysteriousLetter(props: Record<string, unknown>) {
+    const { scene } = useGLTF(MODEL_PATHS["/contact"])
     const ref = useRef<THREE.Object3D>(null)
 
     useFrame((state) => {
@@ -28,5 +30,3 @@ export function MysteriousLetter(props: any) {
         />
     )
 }
-
-useGLTF.preload("/models/mysterious_letter.glb")

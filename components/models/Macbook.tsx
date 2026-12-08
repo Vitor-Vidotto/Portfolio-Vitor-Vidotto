@@ -4,8 +4,10 @@ import { useGLTF } from "@react-three/drei"
 import { useFrame } from "@react-three/fiber"
 import * as THREE from "three"
 
-export function Macbook(props: any) {
-    const { scene } = useGLTF("/models/macbook.glb")
+import { MODEL_PATHS } from "./modelPaths"
+
+export function Macbook(props: Record<string, unknown>) {
+    const { scene } = useGLTF(MODEL_PATHS["/"])
     const ref = useRef<THREE.Object3D>(null)
 
     // Keep the floating animation?
@@ -35,5 +37,3 @@ export function Macbook(props: any) {
         />
     )
 }
-
-useGLTF.preload("/models/macbook.glb")
